@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DavanteDent - Gestión de Citas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="Logotipo DavanteDent" id="logo" style="max-height: 50px;">
+            <h1>DavanteDent</h1>
+        </div>
+    </header>
+
+    <main>
+        <section id="gestion-citas">
+            <h2>Nueva Cita</h2>
+            <form id="formCita">
+                <input type="hidden" id="idCita">
+
+                <fieldset>
+                    <legend>Datos de la Cita</legend>
+                    <label for="fechaHora">Fecha y Hora:</label>
+                    <input type="datetime-local" id="fechaHora" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Datos del Paciente</legend>
+                    <label for="dni">DNI:</label>
+                    <input type="text" id="dni" placeholder="12345678X" required>
+
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" required>
+
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" id="apellidos" required>
+
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" placeholder="Solo números" required>
+
+                    <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+                    <input type="date" id="fechaNacimiento" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Otros</legend>
+                    <label for="observaciones">Observaciones:</label>
+                    <textarea id="observaciones" rows="3"></textarea>
+                </fieldset>
+
+                <div class="botones">
+                    <button type="submit" id="btnGuardar">Guardar Cita</button>
+                    <button type="button" id="btnCancelar" style="display:none;">Cancelar Edición</button>
+                </div>
+            </form>
+            
+            <div id="mensajesError" class="error"></div>
+        </section>
+
+        <hr>
+
+        <section id="listado-citas">
+            <h2>Agenda Diaria</h2>
+            <table id="tablaCitas" border="1">
+                <thead>
+                    <tr>
+                        <th>Orden</th> <th>Fecha/Hora</th>
+                        <th>Paciente</th>
+                        <th>DNI</th>
+                        <th>Teléfono</th>
+                        <th>Observaciones</th>
+                        <th>Acciones</th> </tr>
+                </thead>
+                <tbody id="listaCitasBody">
+                    <tr id="mensajeVacio">
+                        <td colspan="7" style="text-align: center;">Dato vacío</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>DavanteDent S.L. - Contacto: info@davantedent.com</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
